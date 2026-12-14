@@ -1,4 +1,5 @@
 import { CATEGORIES } from "../constants/categories";
+import { formatCategoryLabel, formatCurrency } from "../utils/format";
 
 /**
  * Displays filter controls and the table of transactions.
@@ -11,12 +12,6 @@ function TransactionList({
   onFilterCategoryChange,
   onDeleteTransaction,
 }) {
-  const formatAmount = (amount) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 2,
-    }).format(amount);
 
   return (
     <section className="surface-card">
@@ -42,7 +37,7 @@ function TransactionList({
             <option value="all">All categories</option>
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
-                {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                {formatCategoryLabel(cat)}
               </option>
             ))}
           </select>
@@ -79,12 +74,13 @@ function TransactionList({
                     }`}
                   >
                     {t.type === "income" ? "+" : "-"}
-                    {formatAmount(t.amount)}
+                    {formatCurrency(t.amount)}
                   </td>
                   <td className="cell-actions">
                     <button
                       type="button"
                       className="btn-remove"
+                      aria-label={`Remove ${t.description}`}
                       onClick={() => onDeleteTransaction(t.id)}
                     >
                       Remove

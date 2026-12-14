@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CATEGORIES } from "../constants/categories";
+import { formatCategoryLabel } from "../utils/format";
 
 /**
  * Form for creating a new income or expense transaction.
@@ -12,15 +13,18 @@ function TransactionForm({ onAddTransaction }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!description.trim() || !amount) return;
+    const parsedAmount = Number(amount);
+    if (!description.trim() || !Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      return;
+    }
 
     onAddTransaction({
-      id: Date.now(),
+      id: crypto.randomUUID(),
       description: description.trim(),
-      amount: Number(amount),
+      amount: parsedAmount,
       type,
       category,
-      date: new Date().toISOString().split("T")[0],
+      date: new Date().toLocaleDateString("en-CA"),
     });
 
     setDescription("");
@@ -94,7 +98,7 @@ function TransactionForm({ onAddTransaction }) {
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
-                {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                {formatCategoryLabel(cat)}
               </option>
             ))}
           </select>

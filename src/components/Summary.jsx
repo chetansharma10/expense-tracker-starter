@@ -1,13 +1,9 @@
+import { formatCurrency } from "../utils/format";
+
 /**
  * Displays the financial overview cards for net balance, total income, and total expenses.
  */
 function Summary({ totalIncome, totalExpenses, balance }) {
-  const formatCurrency = (value) =>
-    new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 2,
-    }).format(value);
 
   return (
     <section aria-label="Financial summary" className="summary-grid">

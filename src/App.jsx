@@ -19,8 +19,8 @@ const INITIAL_TRANSACTIONS = [
   { id: 2, description: "Rent", amount: 1200, type: "expense", category: "housing", date: "2025-01-02" },
   // Sample groceries expense entry.
   { id: 3, description: "Groceries", amount: 150, type: "expense", category: "food", date: "2025-01-03" },
-  // Sample freelance work expense entry.
-  { id: 4, description: "Freelance Work", amount: 800, type: "expense", category: "salary", date: "2025-01-05" },
+  // Sample freelance work income entry.
+  { id: 4, description: "Freelance Work", amount: 800, type: "income", category: "salary", date: "2025-01-05" },
   // Sample electric bill expense entry.
   { id: 5, description: "Electric Bill", amount: 95, type: "expense", category: "utilities", date: "2025-01-06" },
   // Sample dinner out expense entry.

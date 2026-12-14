@@ -6,6 +6,7 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
+import { formatCategoryLabel, formatCurrency } from "../utils/format";
 
 const COLORS = [
   "#2563eb",
@@ -31,7 +32,7 @@ function SpendingChart({ transactions }) {
     }, {});
 
   const data = Object.entries(categoryTotals).map(([name, value]) => ({
-    name: name.charAt(0).toUpperCase() + name.slice(1),
+    name: formatCategoryLabel(name),
     value: Number(value.toFixed(2)),
   }));
 
@@ -63,7 +64,7 @@ function SpendingChart({ transactions }) {
                   />
                 ))}
               </Pie>
-              <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
+              <Tooltip formatter={(value) => formatCurrency(Number(value))} />
               <Legend verticalAlign="bottom" height={32} />
             </PieChart>
           </ResponsiveContainer>
